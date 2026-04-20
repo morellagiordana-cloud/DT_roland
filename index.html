@@ -1,0 +1,303 @@
+
+<style>
+.pw{padding:.75rem 0;max-width:580px;margin:0 auto}
+.ph{background:#1E212C;padding:11px 18px;display:flex;align-items:center;gap:10px;border-bottom:3px solid #FF6C0C;margin-bottom:1.1rem;border-radius:10px}
+.pl{width:26px;height:26px;border-radius:5px;background:#FF6C0C;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.pt{font-size:13px;font-weight:600;color:#fff}
+.ps{font-size:11px;color:#7D868C;margin-left:4px}
+.tabs{display:flex;gap:0;margin-bottom:1.1rem;border:1px solid #EAECEE;border-radius:10px;overflow:hidden}
+.tab{flex:1;padding:.55rem .25rem;font-size:11.5px;font-weight:500;cursor:pointer;background:#F5F6F7;color:#7D868C;border:none;border-right:1px solid #EAECEE;transition:background .15s,color .15s;text-align:center;line-height:1.3}
+.tab:last-child{border-right:none}
+.tab.active{background:#fff;color:#FF6C0C;font-weight:600}
+.dt-card{background:#fff;border:1px solid #EAECEE;border-radius:12px;padding:1.4rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.prog{display:flex;gap:5px;margin-bottom:1.25rem}
+.dot{width:7px;height:7px;border-radius:50%;background:#EAECEE;transition:background .2s}
+.dot.done{background:#7DEBD9}
+.dot.active{background:#00CFB4}
+.q{font-size:16px;font-weight:600;color:#1E212C;line-height:1.4;margin-bottom:1.1rem}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{background:#F5F6F7;border:1.5px solid #EAECEE;border-radius:9px;padding:11px 14px;cursor:pointer;text-align:left;font-size:13.5px;font-weight:500;color:#1E212C;transition:border-color .15s,background .15s;width:100%}
+.opt:hover{border-color:#00CFB4;background:#fff}
+.opt .sub{font-size:11.5px;color:#7D868C;font-weight:400;margin-top:2px}
+.checks{display:flex;flex-direction:column;gap:7px;margin-bottom:1.1rem}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1.5px solid #EAECEE;border-radius:9px;cursor:pointer;font-size:13.5px;color:#1E212C;background:#F5F6F7;transition:border-color .15s;user-select:none}
+.chk:hover{border-color:#00CFB4}
+.chk.checked{border-color:#00CFB4;background:#E6FAF7;color:#007060}
+.chkbox{width:16px;height:16px;border-radius:3px;border:2px solid #EAECEE;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.chk.checked .chkbox{background:#00CFB4;border-color:#00CFB4}
+.chk.checked .chkbox::after{content:'';display:block;width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px)}
+.acts{display:flex;gap:8px;margin-top:1.1rem;align-items:center}
+.bn{background:#FF6C0C;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.bn:hover{opacity:.88}
+.bb{background:transparent;border:1.5px solid #EAECEE;border-radius:8px;padding:10px 13px;font-size:13.5px;color:#7D868C;cursor:pointer;transition:background .15s}
+.bb:hover{background:#F5F6F7}
+.sl{font-size:11.5px;color:#7D868C;margin-left:auto}
+.rc{background:#fff;border-radius:12px;padding:1.4rem;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.rc.match{border:2px solid #00CFB4}
+.rc.nomatch{border:2px solid #EAECEE}
+.rbadge{display:inline-block;font-size:11.5px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:.8rem}
+.rbadge.yes{background:#E6FAF7;color:#007060}
+.rbadge.no{background:#FFF0E6;color:#CC5500}
+.rname{font-size:22px;font-weight:700;color:#1E212C;margin-bottom:.4rem}
+.rdesc{font-size:13.5px;color:#4C5F71;line-height:1.65;margin-bottom:.75rem}
+.rcta{background:#FF6C0C;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer;margin-right:8px;transition:opacity .15s}
+.rcta:hover{opacity:.88}
+.rreset{background:transparent;border:1.5px solid #EAECEE;border-radius:8px;padding:10px 13px;font-size:13.5px;color:#7D868C;cursor:pointer}
+.rreset:hover{background:#F5F6F7}
+</style>
+
+<div class="pw">
+  <div class="ph">
+    <div class="pl">E</div>
+    <span class="pt">Evertec</span>
+    <span class="ps">Product specialist view</span>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchP(0)">Linga</button>
+    <button class="tab" onclick="switchP(1)">Pay at the table</button>
+    <button class="tab" onclick="switchP(2)">Poynt</button>
+    <button class="tab" onclick="switchP(3)">Kiosko</button>
+  </div>
+  <div id="pr"></div>
+</div>
+
+<script>
+const PRODUCTS=[
+  {
+    name:'Linga',
+    desc:'Cloud-based restaurant management platform. Handles ordering, kitchen display, online orders, loyalty, and accepts cards, ATH, contactless, and EBT.',
+    flows:{
+      start:{q:'What kind of business do you have?',type:'single',steps:4,opts:[
+        {label:'Restaurant or food business',next:'fb_type'},
+        {label:'Other type of business',next:'no_match'},
+      ]},
+      fb_type:{q:'What type of restaurant?',type:'single',steps:4,opts:[
+        {label:'Food truck',next:'fb_vol'},
+        {label:'QSR / Bakery / Cafeteria',next:'fb_vol'},
+        {label:'Café / Sandwich shop',next:'fb_vol'},
+        {label:'Casual dining / Family restaurant',next:'fb_vol'},
+        {label:'Bar / Club',next:'fb_vol'},
+        {label:'Fine dining',next:'fb_vol'},
+      ]},
+      fb_vol:{q:'How busy does it get on a typical day?',type:'single',steps:4,opts:[
+        {label:'Calm / steady',sub:'Under 50 customers a day',next:'no_match_low'},
+        {label:'Moderately busy',sub:'Around 50–200 customers a day',next:'match_secondary'},
+        {label:'Very busy',sub:'Over 200 customers a day',next:'match_primary'},
+      ]},
+      match_primary:{result:true,match:true,role:'primary'},
+      match_secondary:{result:true,match:true,role:'secondary'},
+      no_match:{result:true,match:false,reason:'Linga is designed specifically for food & beverage businesses.'},
+      no_match_low:{result:true,match:false,reason:'For low-volume restaurants, Poynt or PVOT is a better fit. Linga is recommended for moderately busy or very busy operations.'},
+    }
+  },
+  {
+    name:'Pay at the table',
+    desc:'Let customers pay directly at their table — no need to carry the check to a terminal. Works with PVOT and Linga to accept cards, ATH, contactless, and EBT tableside.',
+    flows:{
+      start:{q:'What kind of business do you have?',type:'single',steps:4,opts:[
+        {label:'Restaurant or food business',next:'pat_type'},
+        {label:'Other type of business',next:'no_match'},
+      ]},
+      pat_type:{q:'What type of restaurant?',type:'single',steps:4,opts:[
+        {label:'Food truck',next:'no_match_truck'},
+        {label:'QSR / Bakery / Cafeteria',next:'no_match_qsr'},
+        {label:'Café / Sandwich shop',next:'no_match_qsr'},
+        {label:'Casual dining / Family restaurant',next:'pat_need'},
+        {label:'Bar / Club',next:'pat_need'},
+        {label:'Fine dining',next:'pat_need'},
+      ]},
+      pat_need:{q:'Do customers sit at tables and wait for their check?',type:'single',steps:4,opts:[
+        {label:'Yes — table service is key to our experience',next:'match_primary'},
+        {label:'No — customers pay at the counter',next:'no_match_counter'},
+      ]},
+      match_primary:{result:true,match:true,role:'primary'},
+      no_match:{result:true,match:false,reason:'Pay at the table is designed for restaurants with table service.'},
+      no_match_truck:{result:true,match:false,reason:'Food trucks typically use mobile or counter payments. Pay at the table is not the right fit.'},
+      no_match_qsr:{result:true,match:false,reason:'Quick service restaurants use counter payments. Pay at the table fits casual dining, bars, and fine dining.'},
+      no_match_counter:{result:true,match:false,reason:'Pay at the table works best for table-service restaurants. Counter service is better served by PVOT or Poynt.'},
+    }
+  },
+  {
+    name:'Poynt',
+    desc:'Smart payment terminal for small businesses. Accepts cards, ATH, contactless, and EBT with simple daily reporting built in.',
+    flows:{
+      start:{q:'How many locations does your business have?',type:'single',steps:4,opts:[
+        {label:'One location',next:'poynt_ind'},
+        {label:'2 or more locations',next:'no_match_chain'},
+      ]},
+      poynt_ind:{q:'What kind of business do you have?',type:'single',steps:4,opts:[
+        {label:'Restaurant or food business',next:'poynt_vol_fb'},
+        {label:'Retail store or shop',next:'poynt_vol_rt'},
+        {label:'Hotel or lodging',next:'poynt_vol_rt'},
+        {label:'Gas station',next:'poynt_vol_rt'},
+        {label:'School or educational center',next:'poynt_vol_rt'},
+        {label:'Entertainment or recreation',next:'poynt_vol_rt'},
+        {label:'Services or other',next:'poynt_vol_rt'},
+      ]},
+      poynt_vol_fb:{q:'How busy does it get on a typical day?',type:'single',steps:4,opts:[
+        {label:'Calm / steady',sub:'Under 50 customers a day',next:'match_primary'},
+        {label:'Moderately busy',sub:'Around 50–200 customers a day',next:'no_match_vol'},
+        {label:'Very busy',sub:'Over 200 customers a day',next:'no_match_vol'},
+      ]},
+      poynt_vol_rt:{q:'How busy does it get on a typical day?',type:'single',steps:4,opts:[
+        {label:'Calm / steady',sub:'Under 50 customers a day',next:'match_primary'},
+        {label:'Moderately busy',sub:'Around 50–200 customers a day',next:'match_secondary'},
+        {label:'Very busy',sub:'Over 200 customers a day',next:'no_match_vol'},
+      ]},
+      match_primary:{result:true,match:true,role:'primary'},
+      match_secondary:{result:true,match:true,role:'secondary'},
+      no_match_chain:{result:true,match:false,reason:'Poynt is designed for single-location businesses. For multiple locations, Semi-integrated or Linga Enterprise are better options.'},
+      no_match_vol:{result:true,match:false,reason:'For higher-volume businesses, PVOT or Linga provides more robust reporting and management features.'},
+    }
+  },
+  {
+    name:'Kiosko',
+    desc:'Self-service ordering and payment kiosk. Reduces wait times and lets customers pay their way — cards, ATH, contactless, and EBT.',
+    flows:{
+      start:{q:'What kind of business do you have?',type:'single',steps:4,opts:[
+        {label:'Restaurant or food business',next:'kiosko_type'},
+        {label:'Retail store or shop',next:'kiosko_retail'},
+        {label:'Entertainment or recreation',next:'kiosko_entertain'},
+        {label:'Other type of business',next:'no_match'},
+      ]},
+      kiosko_type:{q:'What type of restaurant?',type:'single',steps:4,opts:[
+        {label:'Food truck',next:'no_match_truck'},
+        {label:'QSR / Bakery / Cafeteria',next:'kiosko_vol'},
+        {label:'Café / Sandwich shop',next:'kiosko_vol'},
+        {label:'Casual dining / Family restaurant',next:'kiosko_vol'},
+        {label:'Bar / Club',next:'no_match_bar'},
+        {label:'Fine dining',next:'no_match_fine'},
+      ]},
+      kiosko_vol:{q:'How busy does it get on a typical day?',type:'single',steps:4,opts:[
+        {label:'Calm / steady',sub:'Under 50 customers a day',next:'no_match_vol'},
+        {label:'Moderately busy',sub:'Around 50–200 customers a day',next:'match_secondary'},
+        {label:'Very busy',sub:'Over 200 customers a day',next:'match_primary'},
+      ]},
+      kiosko_retail:{q:'Does your store have high foot traffic or long checkout lines?',type:'single',steps:4,opts:[
+        {label:'Yes — wait times are a problem',next:'match_primary'},
+        {label:'No — traffic is manageable',next:'no_match_vol'},
+      ]},
+      kiosko_entertain:{q:'Do customers need to order or pay independently at your venue?',type:'single',steps:4,opts:[
+        {label:'Yes — self-service makes sense here',next:'match_primary'},
+        {label:'No — we prefer assisted service',next:'no_match'},
+      ]},
+      match_primary:{result:true,match:true,role:'primary'},
+      match_secondary:{result:true,match:true,role:'secondary'},
+      no_match:{result:true,match:false,reason:'Kiosko is designed for businesses where self-service ordering or payment adds value — restaurants, high-traffic retail, and entertainment venues.'},
+      no_match_truck:{result:true,match:false,reason:'Food trucks typically use mobile payments. A kiosk requires a fixed installation.'},
+      no_match_bar:{result:true,match:false,reason:'Bars typically use staff-assisted ordering. Kiosko is a better fit for QSR, casual dining, and high-traffic retail.'},
+      no_match_fine:{result:true,match:false,reason:'Fine dining prioritizes personalized service. Kiosko fits best in high-volume, self-service oriented environments.'},
+      no_match_vol:{result:true,match:false,reason:'Kiosko delivers the most value in moderately busy or very busy operations where wait times and order volume are a challenge.'},
+    }
+  },
+];
+
+let pi=0;
+const ST=PRODUCTS.map(()=>({h:[],c:'start',ms:new Set()}));
+
+function switchP(i){
+  pi=i;
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  render();
+}
+
+function F(k){return PRODUCTS[pi].flows[k];}
+function s(){return ST[pi];}
+
+function render(){
+  const st=s(),node=F(st.c),root=document.getElementById('pr');
+  if(node.result){renderResult(root,node);return;}
+  const total=node.steps||4;
+  const dots=Array.from({length:total},(_,i)=>{
+    const c=i<st.h.length?'dot done':i===st.h.length?'dot active':'dot';
+    return `<div class="${c}"></div>`;
+  }).join('');
+
+  if(node.type==='multi'){
+    root.innerHTML=`
+      <div class="dt-card">
+        <div class="prog">${dots}</div>
+        <p class="q">${node.q}</p>
+        <div class="checks">
+          ${node.opts.map((o,i)=>`
+            <div class="chk${st.ms.has(i)?' checked':''}" data-i="${i}">
+              <div class="chkbox"></div><span>${o.label}</span>
+            </div>`).join('')}
+        </div>
+        <div class="acts">
+          ${st.h.length>0?`<button class="bb" id="bb">Back</button>`:''}
+          <button class="bn" id="bn">Continue</button>
+          <span class="sl">Step ${st.h.length+1} of ${total}</span>
+        </div>
+      </div>`;
+    document.querySelectorAll('.chk').forEach(el=>{
+      el.addEventListener('click',()=>{
+        const i=+el.dataset.i;
+        st.ms.has(i)?st.ms.delete(i):st.ms.add(i);
+        el.classList.toggle('checked',st.ms.has(i));
+      });
+    });
+    document.getElementById('bn').addEventListener('click',()=>{
+      st.h.push(st.c);st.c=node.next;st.ms=new Set();render();
+    });
+  }else{
+    root.innerHTML=`
+      <div class="dt-card">
+        <div class="prog">${dots}</div>
+        <p class="q">${node.q}</p>
+        <div class="opts">
+          ${node.opts.map((o,i)=>`
+            <button class="opt" data-i="${i}">
+              ${o.label}${o.sub?`<div class="sub">${o.sub}</div>`:''}
+            </button>`).join('')}
+        </div>
+        <div class="acts" style="margin-top:.875rem">
+          ${st.h.length>0?`<button class="bb" id="bb">Back</button>`:''}
+          <span class="sl">Step ${st.h.length+1} of ${total}</span>
+        </div>
+      </div>`;
+    document.querySelectorAll('.opt').forEach(el=>{
+      el.addEventListener('click',()=>{
+        const opt=node.opts[+el.dataset.i];
+        st.h.push(st.c);st.c=opt.next;st.ms=new Set();render();
+      });
+    });
+  }
+  const bb=document.getElementById('bb');
+  if(bb)bb.addEventListener('click',()=>{st.c=st.h.pop();st.ms=new Set();render();});
+}
+
+function renderResult(root,node){
+  const prod=PRODUCTS[pi];
+  const st=s();
+  const isMatch=node.match;
+  const isPrimary=node.role==='primary';
+
+  const badgeText=isMatch?(isPrimary?'Strong match — primary recommendation':'Good match — secondary option'):'Not the right fit';
+  const badgeCls=isMatch?'rbadge yes':'rbadge no';
+  const desc=isMatch?prod.desc:(node.reason||'This product is not the best fit for the profile described.');
+
+  root.innerHTML=`
+    <div class="rc ${isMatch?'match':'nomatch'}">
+      <div class="${badgeCls}">${badgeText}</div>
+      <p class="rname">${prod.name}</p>
+      <p class="rdesc">${desc}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        ${isMatch?`<button class="rcta">Contact sales →</button>`:''}
+        <button class="rreset" id="reset">Start over</button>
+      </div>
+    </div>
+    <div style="margin-top:.875rem">
+      <button class="bb" id="bb-res">Back</button>
+    </div>`;
+
+  document.getElementById('reset').addEventListener('click',()=>{
+    ST[pi]={h:[],c:'start',ms:new Set()};render();
+  });
+  document.getElementById('bb-res').addEventListener('click',()=>{
+    st.c=st.h.pop();st.ms=new Set();render();
+  });
+}
+
+render();
+</script>
